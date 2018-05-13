@@ -13,7 +13,7 @@ technical requirements:
 additional requirements for master-nodes:
 - 1 dedicated IP
 
-![GitHub Logo](/images/splash.png)
+![GitHub Logo](images/splash.png)
 
 
 

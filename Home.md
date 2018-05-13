@@ -1,4 +1,4 @@
-![GitHub Logo](/images/splash.png)
+![GitHub Logo](images/splash.png)
 
 # references
 

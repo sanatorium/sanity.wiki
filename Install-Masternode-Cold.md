@@ -15,7 +15,7 @@ technical requirements (remote system):
 - 20 GB diskspace
 - 1 dedicated IP (per masternode)
 
-![GitHub Logo](/images/splash.png)
+![GitHub Logo](images/splash.png)
 
 
 # configure local system (cold wallet): windows 10 64bit
