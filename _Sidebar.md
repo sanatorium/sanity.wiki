@@ -8,4 +8,4 @@ menu
 
 [masternode cold setup](Install-Masternode-Cold)
 
-[block explorer](https://explorer.sanity.mn:3333)
+[block explorer](http://explorer.sanity.mn:3333)
