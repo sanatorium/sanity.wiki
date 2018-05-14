@@ -1,6 +1,6 @@
-install masternode
-====
+![GitHub Logo](images/sanity_logo_horizontal.png)
 
+## install masternode
 
 setup instructions to install a remote `sanitycore masternode` on a vps running ubuntu v16.04 - 64bit, controlled by a `sanitycore cold-wallet` on a windows-system
 
@@ -18,10 +18,9 @@ technical requirements (remote system):
 ![GitHub Logo](images/splash.png)
 
 
-# configure local system (cold wallet): windows 10 64bit
+## configure local system (cold wallet): windows 10 64bit
 
-download wallet (zip)
-----
+### download wallet (zip)
 
 *download wallet, unpack, run sanity-qt.exe and wait for sync*
 
@@ -58,10 +57,9 @@ Menu -> Tools -> Open Masternode Configuration File
 Masternodes-Tab -> My Masternodes -> Start all
 
 
-# configure remote system (masternode): ubuntu 16 VPS
+## configure remote system (masternode): ubuntu 16 VPS
 
-create new user `sanitycore`
-----
+### create new user `sanitycore`
 
 *log into your vps, you need root access*
 
@@ -71,26 +69,20 @@ sudo usermod -aG sudo sanitycore
 su - sanitycore
 ```
 
-
-download wallet (tar)
-----
+### download wallet (tar)
 
 ```bash
 wget https://github.com/sanatorium/sanity/releases/download/v1.12.2.3/sanitycore-1.12.2-linux64.tar.gz
 ```
 
-
-unpack binaries
-----
+### unpack binaries
 
 ```bash
 mkdir ~/.sanitycore
 tar xvzf sanitycore-1.12.2-linux64.tar.gz -C ~/.sanitycore
 ```
 
-
-configurate masternode
-----
+### configurate masternode
 
 *add masternode private key to config*
 ```bash
@@ -108,8 +100,7 @@ nano ~/.sanitycore/sanity.conf
 >masternodeprivkey=5DUUcTpsnbReQoDVhriqPWnyX3jS34Jy85AGYfYFEtbStTbGwDz
 >```
 
-run headless masternode on vps
-----
+### run headless masternode on vps
 
 *start masternode deamon*
 ```bash
@@ -117,8 +108,7 @@ run headless masternode on vps
 ```
 
 
-make permanent / auto-restart on reboot
-----
+### make permanent / auto-restart on reboot
 
 *add a cronjob*
 ```bash
@@ -127,7 +117,6 @@ crontab -e
 >```bash
 >@reboot sleep 15; /home/sanitycore/.sanitycore/bin/sanityd -daemon
 >```
-
 
 
 *restart vps*

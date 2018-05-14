@@ -1,6 +1,6 @@
-install from TAR on a linux vps
-====
+![GitHub Logo](images/sanity_logo_horizontal.png)
 
+## install from TAR on a linux vps
 
 setup instructions to install `sanitycore` on a vps running ubuntu v16.04 - 64bit
 
@@ -17,8 +17,7 @@ additional requirements for master-nodes:
 
 
 
-create new user `sanitycore`
-----
+### create new user `sanitycore`
 
 *log into your vps, you need root access*
 
@@ -29,16 +28,14 @@ su - sanitycore
 ```
 
 
-download tar
-----
+### download tar
 
 ```bash
 wget https://github.com/sanatorium/sanity/releases/download/v1.12.2.3/sanitycore-1.12.2-linux64.tar.gz
 ```
 
 
-unpack binaries
-----
+### unpack binaries
 
 ```bash
 mkdir ~/.sanitycore
@@ -46,9 +43,7 @@ tar xvzf sanitycore-1.12.2-linux64.tar.gz -C ~/.sanitycore
 ```
 
 
-
-run headless wallet on vps
-----
+### run headless wallet on vps
 
 *start wallet deamon*
 ```bash
@@ -56,8 +51,7 @@ run headless wallet on vps
 ```
 
 
-make permanent / auto-restart on reboot
-----
+### make permanent / auto-restart on reboot
 
 *add a cronjob*
 ```bash
@@ -66,8 +60,6 @@ crontab -e
 >```bash
 >@reboot sleep 15; /home/sanitycore/.sanitycore/bin/sanityd -daemon
 >```
-
-
 
 *restart vps*
 ```bash
@@ -84,9 +76,7 @@ su - sanitycore
 ~/.sanitycore/bin/sanity-cli getinfo
 ```
 
-
-in-wallet mining (only for non-masternodes)
-----
+### in-wallet mining (only for non-masternodes)
 
 *stop deamon*
 ```bash

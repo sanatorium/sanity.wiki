@@ -1,4 +1,4 @@
-![GitHub Logo](images/splash.png)
+![GitHub Logo](images/sanity_logo_horizontal.png)
 
 # references
 
@@ -22,10 +22,10 @@ https://github.com/sanatorium/explorer
 
 # tutorials
 
-[download _**Sanity**_ (tar) and install on a vps running _**ubuntu v16.04 64bit**_ (desktop & server)](Install-From-TAR-On-A-Linux-VPS)
+[install _**Sanity Wallet**_ from tarball](Install-From-TAR-On-A-Linux-VPS)
 
-[install _**Sanity**_ (headless) from source-code with install-script on a vps running _**ubuntu v16.04 64bit**_ (server)](Script-Install-From-Source-On-A-Linux-VPS)
+[install _**Sanity Masternode**_ (cold-setup) from tarball](Install-Masternode-Cold)
 
-[install _**Sanity**_ (headless) manually from source-code on a vps running _**ubuntu v16.04 64bit**_ (server)](Manual-Install-From-Source-On-A-Linux-VPS)
+[install _**Sanity Wallet**_ from source (install-script)](Script-Install-From-Source-On-A-Linux-VPS)
 
-[install _**Sanity Masternode**_ (cold) on a vps running _**ubuntu v16.04 64bit**_ with windows wallet holding collateral (server)](Install-Masternode-Cold)
+[install _**Sanity Wallet**_ from source (manually)](Manual-Install-From-Source-On-A-Linux-VPS)

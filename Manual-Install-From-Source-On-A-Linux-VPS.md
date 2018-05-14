@@ -1,5 +1,6 @@
-install manually from source on a linux vps
-====
+![GitHub Logo](images/sanity_logo_horizontal.png)
+
+## install manually from source on a linux vps
 
 setup instructions to install `sanitycore` on a vps running ubuntu v16.04 - 64bit
 
@@ -15,9 +16,7 @@ additional requirements for master-nodes:
 ![GitHub Logo](images/splash.png)
 
 
-
-create new user `sanitycore`
-----
+### create new user `sanitycore`
 
 *log into your vps, you need root access*
 
@@ -27,10 +26,7 @@ sudo usermod -aG sudo sanitycore
 su - sanitycore
 ```
 
-
-
-install dependencies
-----
+### install dependencies
 
 ```bash
 sudo apt update -y
@@ -67,10 +63,7 @@ sudo apt-get install -y dos2unix
 sudo apt install -y curl
 ```
 
-
-
-vps security
-----
+### vps security
 
 *install firewall*
 ```bash
@@ -92,10 +85,7 @@ sudo systemctl enable fail2ban
 sudo systemctl start fail2ban
 ```
 
-
-
-create swap file
-----
+### create swap file
 
 ```bash
 sudo dd if=/dev/zero of=/swapfile bs=1M count=2000
@@ -105,10 +95,7 @@ sudo chmod 0600 /swapfile
 sudo swapon /swapfile
 ```
 
-
-
-clone source
-----
+### clone source
 
 *get source-code from github*
 ```bash
@@ -116,10 +103,7 @@ cd ~/
 git clone https://github.com/sanatorium/sanity
 ```
 
-
-
-optional: remove windows line-feeds
-----
+### optional: remove windows line-feeds
 
 *convert CRFL to LF*
 ```bash
@@ -132,10 +116,7 @@ find . -type f -not -path '*/\.*' -exec grep -Il '.' {} \; | xargs -d '\n' -L 1 
 PATH=$(echo "$PATH" | sed -e 's/:\/mnt.*//g')
 ```
 
-
-
-build headless wallet for linux
-----
+### build headless wallet for linux
 
 *make binaries*
 ```bash
@@ -153,10 +134,7 @@ cp -uv ~/sanitybin/usr/local/bin/sanityd ~/.sanitycore
 cp -uv ~/sanitybin/usr/local/bin/sanity-cli ~/.sanitycore
 ```
 
-
-
-run headless wallet on vps
-----
+### run headless wallet on vps
 
 *start deamon*
 ```bash
@@ -164,9 +142,7 @@ cd ~/.sanitycore
 ./sanityd -daemon
 ```
 
-
-make permanent / auto-restart on reboot
-----
+### make permanent / auto-restart on reboot
 
 *add a cronjob*
 ```bash
@@ -189,9 +165,7 @@ su - sanitycore
 ~/.sanitycore/sanity-cli getinfo
 ```
 
-
-in-wallet mining
-----
+### in-wallet mining
 
 *stop deamon*
 ```bash
@@ -210,9 +184,7 @@ nano ~/.sanitycore/sanity.conf
 ~/.sanitycore/sanityd -daemon
 ```
 
-
-optional: remove source- and build code
-----
+### optional: remove source- and build code
 
 *start deamon*
 ```bash
