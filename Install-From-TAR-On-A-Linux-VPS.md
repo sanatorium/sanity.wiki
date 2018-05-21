@@ -27,6 +27,30 @@ sudo usermod -aG sudo sanitycore
 su - sanitycore
 ```
 
+### vps security
+
+*install firewall*
+```bash
+sudo apt-get -y install ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow ssh
+sudo ufw limit ssh/tcp
+sudo ufw allow 9999/tcp
+sudo ufw logging on
+sudo ufw enable
+```
+
+optional for RPC from outside: *sudo ufw allow 9998/tcp*
+
+
+*install fail2ban*
+```bash
+sudo apt-get -y install fail2ban
+sudo systemctl enable fail2ban
+sudo systemctl start fail2ban
+```
+
 
 ### download tar
 
@@ -38,8 +62,11 @@ wget https://github.com/sanatorium/sanity/releases/download/v1.12.2.3/sanitycore
 ### unpack binaries
 
 ```bash
+tar xvzf sanitycore-1.12.2-linux64.tar.gz
+rm ~/sanitycore-1.12.2-linux64.tar.gz
 mkdir ~/.sanitycore
-tar xvzf sanitycore-1.12.2-linux64.tar.gz -C ~/.sanitycore
+cp ~/sanitycore-1.12.2/bin/* ~/.sanitycore
+rm -rf ~/sanitycore-1.12.2
 ```
 
 
@@ -47,7 +74,7 @@ tar xvzf sanitycore-1.12.2-linux64.tar.gz -C ~/.sanitycore
 
 *start wallet deamon*
 ```bash
-~/.sanitycore/bin/sanityd -daemon
+~/.sanitycore/sanityd -daemon
 ```
 
 
@@ -58,7 +85,7 @@ tar xvzf sanitycore-1.12.2-linux64.tar.gz -C ~/.sanitycore
 crontab -e
 ```
 >```bash
->@reboot sleep 15; /home/sanitycore/.sanitycore/bin/sanityd -daemon
+>@reboot sleep 15; /home/sanitycore/.sanitycore/sanityd -daemon
 >```
 
 *restart vps*
@@ -73,14 +100,14 @@ su - sanitycore
 
 *check sanity wallet and wait for sync*
 ```bash
-~/.sanitycore/bin/sanity-cli getinfo
+~/.sanitycore/sanity-cli getinfo
 ```
 
 ### in-wallet mining (only for non-masternodes)
 
 *stop deamon*
 ```bash
-~/.sanitycore/bin/sanity-cli stop
+~/.sanitycore/sanity-cli stop
 ```
 
 *edit sanity.conf*
@@ -93,5 +120,5 @@ nano ~/.sanitycore/sanity.conf
 
 *restart deamon*
 ```bash
-~/.sanitycore/bin/sanityd -daemon
+~/.sanitycore/sanityd -daemon
 ```

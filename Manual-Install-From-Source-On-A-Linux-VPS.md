@@ -73,10 +73,12 @@ sudo ufw default allow outgoing
 sudo ufw allow ssh
 sudo ufw limit ssh/tcp
 sudo ufw allow 9999/tcp
-sudo ufw allow 9998/tcp
 sudo ufw logging on
 sudo ufw enable
 ```
+
+optional for RPC from outside: *sudo ufw allow 9998/tcp*
+
 
 *install fail2ban*
 ```bash
